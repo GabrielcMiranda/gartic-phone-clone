@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "1070297879642",
+    "firebase_url": "https://casseb-phone-default-rtdb.firebaseio.com",
+    "project_id": "casseb-phone",
+    "storage_bucket": "casseb-phone.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1070297879642:android:8051f5ce2c33a397d4b463",
+        "android_client_info": {
+          "package_name": "br.com.casseb_phone"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCkGsBmmGvcQ1dlszHNBKmkEUxpHMd5i1o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
