@@ -1,0 +1,19 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      "$code": {
+        ".read": "auth != null",
+        ".write": "auth != null && ((!data.exists() && newData.child('players').child(auth.uid).exists()) || data.child('players').child(auth.uid).exists())",
+        ".validate": "$code.matches(/^[A-HJKMNP-Z2-9]{5}$/)",
+        "players": {
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && root.child('rooms').child($code).child('status').val() === 'lobby'",
+            "name": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 16" }
+          }
+        }
+      }
+    }
+  }
+}

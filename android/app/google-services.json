@@ -1,6 +1,7 @@
 {
   "project_info": {
     "project_number": "1070297879642",
+    "firebase_url": "https://casseb-phone-default-rtdb.firebaseio.com",
     "project_id": "casseb-phone",
     "storage_bucket": "casseb-phone.firebasestorage.app"
   },
