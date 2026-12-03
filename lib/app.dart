@@ -1,12 +1,21 @@
 import 'package:flutter/material.dart';
 
 import 'core/crash_reporter.dart';
-import 'features/debug/crash_test_panel.dart';
+import 'data/room_repository.dart';
+import 'data/session.dart';
+import 'features/home/home_screen.dart';
 
 class CassebPhoneApp extends StatelessWidget {
-  const CassebPhoneApp({required this.reporter, super.key});
+  const CassebPhoneApp({
+    required this.reporter,
+    required this.session,
+    required this.rooms,
+    super.key,
+  });
 
   final CrashReporter reporter;
+  final Session session;
+  final RoomRepository rooms;
 
   @override
   Widget build(BuildContext context) {
@@ -15,9 +24,11 @@ class CassebPhoneApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
       ),
-      home: Scaffold(
-        appBar: AppBar(title: const Text('casseb-phone')),
-        body: Center(child: CrashTestPanel(reporter: reporter)),
+      home: HomeScreen(
+        session: session,
+        rooms: rooms,
+        reporter: reporter,
+        onEntered: (code, uid) {},
       ),
     );
   }
