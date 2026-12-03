@@ -10,7 +10,16 @@
         "players": {
           "$uid": {
             ".write": "auth != null && auth.uid === $uid && root.child('rooms').child($code).child('status').val() === 'lobby'",
-            "name": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 16" }
+            "name": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 16"
+            },
+            ".validate": "newData.hasChildren(['name', 'joinedAt', 'online'])",
+            "joinedAt": {
+              ".validate": "newData.isNumber() && (data.exists() ? newData.val() === data.val() : newData.val() >= now - 60000 && newData.val() <= now + 60000)"
+            },
+            "online": {
+              ".validate": "newData.isBoolean()"
+            }
           }
         }
       }
