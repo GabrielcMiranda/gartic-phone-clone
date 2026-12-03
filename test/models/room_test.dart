@@ -64,6 +64,34 @@ void main() {
     expect(room.players.map((p) => p.id), ['b', 'z', 'c']);
   });
 
+  test('ignora chaves e valores fora do formato sem lançar erro', () {
+    final room = Room.fromMap('ABCDE', {
+      'order': {'p0': 'a', 'x': 'b', 'p': 'c', 'pX': 'd', 'p1': 7},
+      'entries': {
+        'c0': {
+          'r0': {'type': 'text', 'authorId': 'a', 'content': 'gato'},
+          'zz': {'type': 'text'},
+        },
+        'bad': {},
+      },
+    });
+    expect(room.order, ['a']);
+    expect(room.entries.keys, [0]);
+    expect(room.entries[0]!.keys, [0]);
+  });
+
+  test('jogador com tipos errados usa valores padrão', () {
+    final room = Room.fromMap('ABCDE', {
+      'players': {
+        'a': {'name': 5, 'joinedAt': '10', 'online': 1},
+      },
+      'round': '2',
+    });
+    final p = room.players.single;
+    expect([p.name, p.joinedAt, p.online], ['', 0, false]);
+    expect(room.round, 0);
+  });
+
   group('hostId', () {
     test('é o online que entrou primeiro', () {
       final room = Room(code: 'A', players: [player('b', 2), player('a', 1)]);
