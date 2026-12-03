@@ -7,6 +7,7 @@ import '../../core/crash_reporter.dart';
 import '../../data/room_repository.dart';
 import '../../data/session.dart';
 import '../debug/crash_test_panel.dart';
+import '../help/help_screen.dart';
 
 const _timeout = Duration(seconds: 10);
 const _offlineMessage = 'Sem conexão. Tente de novo.';
@@ -93,7 +94,18 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('casseb-phone')),
+      appBar: AppBar(
+        title: const Text('casseb-phone'),
+        actions: [
+          TextButton.icon(
+            onPressed: () => Navigator.of(
+              context,
+            ).push(MaterialPageRoute<void>(builder: (_) => const HelpScreen())),
+            icon: const Icon(Icons.help_outline),
+            label: const Text('Como jogar'),
+          ),
+        ],
+      ),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(24),

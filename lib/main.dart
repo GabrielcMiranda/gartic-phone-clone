@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'app.dart';
 import 'core/crash_reporter.dart';
 import 'data/firebase_room_backend.dart';
+import 'data/presence.dart';
 import 'data/room_repository.dart';
 import 'data/session.dart';
 import 'firebase_options.dart';
@@ -24,11 +25,13 @@ Future<void> main() async {
     return true;
   };
 
+  final backend = FirebaseRoomBackend(FirebaseDatabase.instance);
   runApp(
     CassebPhoneApp(
       reporter: FirebaseCrashReporter(crashlytics),
       session: FirebaseSession(FirebaseAuth.instance),
-      rooms: RoomRepository(FirebaseRoomBackend(FirebaseDatabase.instance)),
+      rooms: RoomRepository(backend),
+      presence: Presence(backend),
     ),
   );
 }

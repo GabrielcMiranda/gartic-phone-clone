@@ -55,6 +55,13 @@ void main() {
     });
   }
 
+  testWidgets('Como jogar abre as regras', (tester) async {
+    await pumpHome(tester);
+    await tester.tap(find.text('Como jogar'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('90 s para desenhar'), findsOneWidget);
+  });
+
   testWidgets('sem nome, Criar sala e Entrar ficam desativados', (
     tester,
   ) async {

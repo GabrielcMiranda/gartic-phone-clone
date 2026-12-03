@@ -24,7 +24,7 @@ class Presence {
   }
 
   Future<void> stop() async {
-    await _subscription?.cancel();
+    unawaited(_subscription?.cancel());
     _subscription = null;
     final path = _path;
     _path = null;
