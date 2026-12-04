@@ -47,7 +47,7 @@ O painel de teste só aparece em ambiente de desenvolvimento.
 
 ## Integrantes
 
-- Yago Schnoor
+- Yago Schnorr
 - Carlos Silva
 - Gabriel Miranda
 - João Silva
