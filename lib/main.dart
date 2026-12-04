@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'app.dart';
 import 'core/crash_reporter.dart';
 import 'data/firebase_room_backend.dart';
+import 'data/game_repository.dart';
 import 'data/presence.dart';
 import 'data/room_repository.dart';
 import 'data/session.dart';
@@ -32,6 +33,8 @@ Future<void> main() async {
       session: FirebaseSession(FirebaseAuth.instance),
       rooms: RoomRepository(backend),
       presence: Presence(backend),
+      games: GameRepository(backend),
+      serverNow: backend.serverNow,
     ),
   );
 }

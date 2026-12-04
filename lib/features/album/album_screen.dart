@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../core/theme.dart';
+import '../../core/widgets/player_avatar.dart';
 import '../../models/room.dart';
 import '../drawing/drawing_canvas.dart';
 
@@ -47,39 +49,20 @@ class AlbumScreen extends StatelessWidget {
               child: ListView(
                 padding: const EdgeInsets.all(16),
                 children: [
-                  for (final k in keys)
-                    Card(
-                      margin: const EdgeInsets.only(bottom: 12),
-                      child: Padding(
-                        padding: const EdgeInsets.all(12),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            Text(
-                              _authorName(rounds[k]!.authorId),
-                              style: theme.textTheme.labelLarge,
-                            ),
-                            const SizedBox(height: 8),
-                            if (rounds[k]!.type == EntryType.drawing)
-                              Center(
-                                child: ConstrainedBox(
-                                  constraints: const BoxConstraints(
-                                    maxWidth: 320,
-                                  ),
-                                  child: DrawingView(
-                                    content: rounds[k]!.content,
-                                  ),
-                                ),
-                              )
-                            else
-                              Text(
-                                rounds[k]!.content,
-                                style: theme.textTheme.titleMedium,
-                              ),
-                          ],
+                  for (final (i, k) in keys.indexed) ...[
+                    if (i > 0)
+                      const Padding(
+                        padding: EdgeInsets.symmetric(vertical: 4),
+                        child: Icon(
+                          Icons.arrow_downward,
+                          color: AppColors.muted,
                         ),
                       ),
+                    _EntryCard(
+                      entry: rounds[k]!,
+                      authorName: _authorName(rounds[k]!.authorId),
                     ),
+                  ],
                   if (isLast)
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 8),
@@ -100,6 +83,53 @@ class AlbumScreen extends StatelessWidget {
                   child: Text(isLast ? 'Jogar de novo' : 'Próxima'),
                 ),
               ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _EntryCard extends StatelessWidget {
+  const _EntryCard({required this.entry, required this.authorName});
+
+  final Entry entry;
+  final String authorName;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDrawing = entry.type == EntryType.drawing;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                PlayerAvatar(id: entry.authorId, name: authorName, radius: 14),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(authorName, style: theme.textTheme.labelLarge),
+                ),
+                Icon(
+                  isDrawing ? Icons.brush : Icons.edit,
+                  size: 20,
+                  color: AppColors.muted,
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            if (isDrawing)
+              Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 320),
+                  child: DrawingView(content: entry.content),
+                ),
+              )
+            else
+              Text(entry.content, style: theme.textTheme.titleMedium),
           ],
         ),
       ),
