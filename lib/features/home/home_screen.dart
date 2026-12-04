@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../core/crash_reporter.dart';
+import '../../core/theme.dart';
 import '../../data/room_repository.dart';
 import '../../data/session.dart';
 import '../debug/crash_test_panel.dart';
@@ -95,7 +96,6 @@ class _HomeScreenState extends State<HomeScreen> {
     final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('casseb-phone'),
         actions: [
           TextButton.icon(
             onPressed: () => Navigator.of(
@@ -108,11 +108,20 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       body: SafeArea(
         child: ListView(
-          padding: const EdgeInsets.all(24),
+          padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
           children: [
             Text(
+              'casseb-phone',
+              textAlign: TextAlign.center,
+              style: theme.textTheme.displayMedium?.copyWith(
+                color: AppColors.primary,
+              ),
+            ),
+            Text(
               'Telefone sem fio com desenhos',
-              style: theme.textTheme.titleMedium,
+              style: theme.textTheme.titleMedium?.copyWith(
+                color: AppColors.muted,
+              ),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 24),
@@ -122,33 +131,76 @@ class _HomeScreenState extends State<HomeScreen> {
               enabled: !_busy,
               maxLength: 16,
               inputFormatters: [LengthLimitingTextInputFormatter(16)],
-              decoration: const InputDecoration(
-                labelText: 'Seu nome',
-                border: OutlineInputBorder(),
-              ),
+              decoration: const InputDecoration(labelText: 'Seu nome'),
               onChanged: (_) => setState(() {}),
             ),
             const SizedBox(height: 8),
-            FilledButton(
-              onPressed: _hasName && !_busy ? _create : null,
-              child: const Text('Criar sala'),
-            ),
-            const SizedBox(height: 24),
-            TextField(
-              key: const Key('code'),
-              controller: _code,
-              enabled: !_busy,
-              textCapitalization: TextCapitalization.characters,
-              decoration: const InputDecoration(
-                labelText: 'Código da sala',
-                border: OutlineInputBorder(),
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text('Nova partida', style: theme.textTheme.titleMedium),
+                    const SizedBox(height: 4),
+                    Text(
+                      'Crie uma sala e passe o código aos amigos.',
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: AppColors.muted,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    FilledButton(
+                      onPressed: _hasName && !_busy ? _create : null,
+                      child: const Text('Criar sala'),
+                    ),
+                  ],
+                ),
               ),
-              onChanged: (_) => setState(() {}),
             ),
-            const SizedBox(height: 8),
-            OutlinedButton(
-              onPressed: _hasName && _hasCode && !_busy ? _join : null,
-              child: const Text('Entrar'),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                const Expanded(child: Divider()),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  child: Text(
+                    'ou',
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: AppColors.muted,
+                    ),
+                  ),
+                ),
+                const Expanded(child: Divider()),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text('Tenho um código', style: theme.textTheme.titleMedium),
+                    const SizedBox(height: 12),
+                    TextField(
+                      key: const Key('code'),
+                      controller: _code,
+                      enabled: !_busy,
+                      textCapitalization: TextCapitalization.characters,
+                      decoration: const InputDecoration(
+                        labelText: 'Código da sala',
+                      ),
+                      onChanged: (_) => setState(() {}),
+                    ),
+                    const SizedBox(height: 12),
+                    OutlinedButton(
+                      onPressed: _hasName && _hasCode && !_busy ? _join : null,
+                      child: const Text('Entrar'),
+                    ),
+                  ],
+                ),
+              ),
             ),
             if (_busy) ...[
               const SizedBox(height: 16),
@@ -156,10 +208,21 @@ class _HomeScreenState extends State<HomeScreen> {
             ],
             if (_error case final String error) ...[
               const SizedBox(height: 16),
-              Text(
-                error,
-                textAlign: TextAlign.center,
-                style: TextStyle(color: theme.colorScheme.error),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Icon(Icons.error_outline, color: AppColors.error),
+                  const SizedBox(width: 8),
+                  Flexible(
+                    child: Text(
+                      error,
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: AppColors.error,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ],
             const SizedBox(height: 32),

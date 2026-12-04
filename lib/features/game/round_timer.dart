@@ -2,17 +2,21 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../../core/theme.dart';
+
 class RoundTimer extends StatefulWidget {
   const RoundTimer({
     super.key,
     required this.endsAt,
     required this.now,
     required this.onExpired,
+    this.durationMs,
   });
 
   final int endsAt;
   final int Function() now;
   final VoidCallback onExpired;
+  final int? durationMs;
 
   @override
   State<RoundTimer> createState() => _RoundTimerState();
@@ -56,14 +60,36 @@ class _RoundTimerState extends State<RoundTimer> {
 
   @override
   Widget build(BuildContext context) {
-    final seconds = (_remainingMs() / 1000).ceil();
+    final remaining = _remainingMs();
+    final seconds = (remaining / 1000).ceil();
     final theme = Theme.of(context);
-    return Text(
+    final alert = seconds <= 10;
+    final color = alert ? AppColors.alert : AppColors.primary;
+    final total = widget.durationMs;
+    final label = Text(
       '$seconds',
       textAlign: TextAlign.center,
       style: theme.textTheme.displaySmall?.copyWith(
-        color: seconds <= 10 ? theme.colorScheme.error : null,
+        color: alert ? AppColors.alert : null,
       ),
+    );
+    if (total == null || total <= 0) return label;
+    return Row(
+      children: [
+        Expanded(
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(8),
+            child: LinearProgressIndicator(
+              value: (remaining / total).clamp(0.0, 1.0),
+              minHeight: 12,
+              color: color,
+              backgroundColor: AppColors.outline,
+            ),
+          ),
+        ),
+        const SizedBox(width: 12),
+        SizedBox(width: 56, child: label),
+      ],
     );
   }
 }

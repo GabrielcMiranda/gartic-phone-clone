@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../core/theme.dart';
+
 import 'stroke.dart';
 
 const int canvasSize = 1000;
@@ -152,7 +154,7 @@ class DrawingCanvas extends StatelessWidget {
               Offset(p.dx / side * canvasSize, p.dy / side * canvasSize);
           return DecoratedBox(
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: AppColors.canvas,
               border: Border.all(color: Theme.of(context).colorScheme.outline),
             ),
             child: ClipRect(
@@ -193,7 +195,7 @@ class DrawingView extends StatelessWidget {
       aspectRatio: 1,
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: AppColors.canvas,
           border: Border.all(color: Theme.of(context).colorScheme.outline),
         ),
         child: ClipRect(

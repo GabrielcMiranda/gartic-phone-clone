@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../../core/widgets/status_view.dart';
 import '../../data/presence.dart';
 import '../../data/room_repository.dart';
 import '../../models/room.dart';
@@ -87,7 +88,7 @@ class _RoomScreenState extends State<RoomScreen> {
         if (!didPop) _confirmLeave();
       },
       child: _leaving
-          ? const Scaffold(body: Center(child: CircularProgressIndicator()))
+          ? const Scaffold(body: StatusView.loading(message: 'Saindo...'))
           : StreamBuilder<Room?>(
               stream: _room,
               builder: (context, snapshot) {
@@ -98,9 +99,7 @@ class _RoomScreenState extends State<RoomScreen> {
                   );
                 }
                 if (snapshot.connectionState == ConnectionState.waiting) {
-                  return const Scaffold(
-                    body: Center(child: CircularProgressIndicator()),
-                  );
+                  return const Scaffold(body: StatusView.loading());
                 }
                 final room = snapshot.data;
                 if (room == null) {
@@ -109,16 +108,22 @@ class _RoomScreenState extends State<RoomScreen> {
                     onExit: widget.onExit,
                   );
                 }
-                return switch (room.status) {
-                  RoomStatus.lobby => LobbyScreen(
-                    room: room,
-                    uid: widget.uid,
-                    onStart: () => widget.onStart(room),
-                    onLeave: _confirmLeave,
+                return AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 300),
+                  child: KeyedSubtree(
+                    key: ValueKey(room.status),
+                    child: switch (room.status) {
+                      RoomStatus.lobby => LobbyScreen(
+                        room: room,
+                        uid: widget.uid,
+                        onStart: () => widget.onStart(room),
+                        onLeave: _confirmLeave,
+                      ),
+                      RoomStatus.playing => widget.playingBuilder(room),
+                      RoomStatus.album => widget.albumBuilder(room),
+                    },
                   ),
-                  RoomStatus.playing => widget.playingBuilder(room),
-                  RoomStatus.album => widget.albumBuilder(room),
-                };
+                );
               },
             ),
     );
@@ -134,17 +139,12 @@ class _Closed extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(message, style: Theme.of(context).textTheme.titleMedium),
-            const SizedBox(height: 16),
-            FilledButton(
-              onPressed: onExit,
-              child: const Text('Voltar ao início'),
-            ),
-          ],
+      body: StatusView(
+        icon: Icons.door_front_door_outlined,
+        message: message,
+        action: FilledButton(
+          onPressed: onExit,
+          child: const Text('Voltar ao início'),
         ),
       ),
     );

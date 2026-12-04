@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../core/theme.dart';
+import '../../core/widgets/player_avatar.dart';
 import '../../models/room.dart';
 
 class WaitingScreen extends StatelessWidget {
@@ -38,21 +40,33 @@ class WaitingScreen extends StatelessWidget {
                   ? 'Todos entregaram'
                   : 'Faltam $missing ${missing == 1 ? 'jogador' : 'jogadores'}',
               textAlign: TextAlign.center,
-              style: theme.textTheme.bodyLarge,
+              style: theme.textTheme.titleMedium?.copyWith(
+                color: AppColors.primary,
+              ),
             ),
             const SizedBox(height: 16),
             Expanded(
               child: ListView(
                 children: [
                   for (final p in participants)
-                    ListTile(
-                      title: Text(p.name),
-                      trailing: Text(
-                        delivered.contains(p.id)
-                            ? 'Entregou'
-                            : p.online
-                            ? 'Escrevendo...'
-                            : 'Offline',
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: ListTile(
+                        tileColor: AppColors.surface,
+                        leading: PlayerAvatar(id: p.id, name: p.name),
+                        title: Text(p.name),
+                        trailing: Text(
+                          delivered.contains(p.id)
+                              ? 'Entregou'
+                              : p.online
+                              ? 'Escrevendo...'
+                              : 'Offline',
+                          style: theme.textTheme.labelLarge?.copyWith(
+                            color: delivered.contains(p.id)
+                                ? AppColors.online
+                                : AppColors.muted,
+                          ),
+                        ),
                       ),
                     ),
                 ],
